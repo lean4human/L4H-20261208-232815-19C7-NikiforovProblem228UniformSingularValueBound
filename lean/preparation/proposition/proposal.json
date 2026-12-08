@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an $n$-vertex simple graph $G$, let $\\lambda_k^\\ast(G)$ be the $k$th largest singular value of its adjacency matrix, counted with multiplicity.",
+      "id": "graph-singular-value",
+      "lean_fragment": "(Matrix.toEuclideanLin (G.adjMatrix ℝ)).singularValues (k - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c_k^\\ast=\\sup\\left\\{\\frac{\\lambda_k^\\ast(G)}{n}: n\\ge k,\\ G\\text{ is a simple graph on }n\\text{ vertices}\\right\\}.",
+      "id": "normalized-supremum",
+      "lean_fragment": "sSup {r : ℝ | ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n    k ≤ n ∧ r = nikiforovGraphSingularValue k G / (n : ℝ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a real constant $C>0$ such that for every integer $k\\ge 3$,",
+      "id": "uniform-positive-constant",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧ ∀ k : ℕ, 3 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c_k^\\ast>\\frac{1}{2\\sqrt{k+C}}?",
+      "id": "strict-lower-bound",
+      "lean_fragment": "1 / (2 * Real.sqrt ((k : ℝ) + C)) < nikiforovCStar k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8716741ed35fb610bfc3a91a8178207fb4eb4470",
+  "reading": {
+    "en": {
+      "contribution": "A positive answer would give a single shift C valid for every k ≥ 3 and shrink the difference from the upper bound to order at most k^(-3/2).",
+      "credit": "Vladimir Nikiforov posed Problem 2.28 and proved the bounds in Theorem 2.27 in the cited arXiv v1. The lower estimate has shift 2√(k−1) inside the square root. The reviewed TrureTuring results concern the top-k Ky Fan sum and the rank-six sign-matrix class.",
+      "motivation": "Theorem 2.27 bounds the normalized kth adjacency singular value over all finite graphs. Its lower estimate has an additive shift inside the radical that grows with k.",
+      "statement": "Is there a real constant $C>0$ such that for every integer $k\\ge 3$,\n\n$$\nc_k^\\ast>\\frac{1}{2\\sqrt{k+C}}?\n$$",
+      "title": "Nikiforov’s Problem 2.28 on a uniform lower bound for graph singular values"
+    },
+    "zh": {
+      "contribution": "肯定回答将给出适用于每个 k ≥ 3 的同一个偏移常数 C，使与原文上界的差至多为 k^(-3/2) 量级。",
+      "credit": "Vladimir Nikiforov 在所引 arXiv v1 提出问题 2.28，并在定理 2.27 证明已有上下界。已核对的 TrureTuring 成果分别涉及前 k 项奇异值之和与秩六对称符号矩阵。",
+      "motivation": "定理 2.27 估计了归一化第 k 大邻接奇异值在所有有限简单图上的上确界。已有下界在根号内的加项随 k 增大。",
+      "statement": "是否存在实常数 $C>0$，使得每个整数 $k\\ge 3$ 都满足\n\n$$\nc_k^\\ast>\\frac{1}{2\\sqrt{k+C}}\\text{？}\n$$",
+      "title": "Nikiforov 问题 2.28：图的第 k 大奇异值的一致下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-232815-19C7-NikiforovProblem228UniformSingularValueBound",
+  "review_scope": {
+    "boundary_cases": "At k = 3, indices 0, 1 and 2 are available for any admitted graph. More generally k − 1 < n even when n = k. Both n and k + C are positive under the hypotheses.",
+    "correspondence": {
+      "conclusion": "c_k^* strictly exceeds 1/(2√(k+C)) for every admitted k under a single C.",
+      "correspondence": "Relabel finite vertex sets by Fin n, convert one-based k to zero-based k − 1, and take the supremum of the normalized values.",
+      "definitions": "nikiforovGraphSingularValue gives λ_k^*(G) and nikiforovCStar gives c_k^*.",
+      "hypotheses": "C is positive real, k is an integer at least three, and each graph has order n ≥ k.",
+      "reviewer": "site-review-yAIrmy-fcQASSQ781zZD3y9R-W9ctI7rXQJqc46AMBY",
+      "scope": "The complete proposition queried in Problem 2.28 of the fixed arXiv version.",
+      "source_statement": "Vladimir Nikiforov, Extrema of graph eigenvalues, arXiv:1502.00359v1 (2 February 2015), §2.6, Problem 2.28, printed and PDF p. 11. Section 2, pp. 3–4, defines the spectrum and c_k^*."
+    },
+    "dependencies": "Mathlib SimpleGraph.adjMatrix is the real 0/1 adjacency matrix. Matrix.toEuclideanLin uses the standard Euclidean inner product and LinearMap.singularValues orders values by size with multiplicity from zero. The real supremum is sSup. Theorem 2.27 supplies the cited prior estimate.",
+    "domains": "Finite simple undirected loopless graphs, natural orders and indices, and real constants and singular values.",
+    "nonvacuity": "The edgeless graph at n = k supplies a normalized value of zero. The paper's universal upper bound in Theorem 2.27 bounds the set above for k ≥ 3, so its real supremum has the intended meaning.",
+    "preparer": "site-publication-8716741ed35fb610bfc3a91a8178207fb4eb4470",
+    "reviewer": "site-review-yAIrmy-fcQASSQ781zZD3y9R-W9ctI7rXQJqc46AMBY",
+    "source_sha256": "f1584bf070e74fdfd8782cd4803b6969ca95e3f529623bef650c938d43a73ba4",
+    "target_digest": "37eb0f15f9af235d63e57e46be94ae66be82bfe16080d5833b3f1b6b2d169493"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladimir Nikiforov"
+    ],
+    "locator": "§2.6, Problem 2.28, printed and PDF p. 11. Section 2 defines the singular values on p. 3 and their normalized supremum on p. 4.",
+    "path": "README.md",
+    "prior_credit": "Vladimir Nikiforov posed Problem 2.28. His Theorem 2.27 gives $1/(2\\sqrt{k-1})\\ge c_k^\\ast>1/(2\\sqrt{k-1}+2)$ for every $k\\ge 3$.",
+    "revision": "8716741ed35fb610bfc3a91a8178207fb4eb4470",
+    "sha256": "f1584bf070e74fdfd8782cd4803b6969ca95e3f529623bef650c938d43a73ba4"
+  },
+  "source_digest": "f1584bf070e74fdfd8782cd4803b6969ca95e3f529623bef650c938d43a73ba4",
+  "sources": {
+    "README.md": {
+      "sha256": "f1584bf070e74fdfd8782cd4803b6969ca95e3f529623bef650c938d43a73ba4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.SingularValues\nimport Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Combinatorics.SimpleGraph.AdjMatrix\n\n/-- The paper uses one-based singular value indices. -/\nnoncomputable def nikiforovGraphSingularValue (k : ℕ) {n : ℕ}\n    (G : SimpleGraph (Fin n)) : ℝ := by\n  letI : DecidableRel G.Adj := Classical.decRel _\n  exact (Matrix.toEuclideanLin (G.adjMatrix ℝ)).singularValues (k - 1)\n\n/-- The supremum of the normalized kth singular value over graphs of all orders at least k. -/\nnoncomputable def nikiforovCStar (k : ℕ) : ℝ :=\n  sSup {r : ℝ | ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n    k ≤ n ∧ r = nikiforovGraphSingularValue k G / (n : ℝ)}\n\n/-- Problem 2.28 in Nikiforov's \"Extrema of graph eigenvalues\". -/\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 < C ∧ ∀ k : ℕ, 3 ≤ k →\n    1 / (2 * Real.sqrt ((k : ℝ) + C)) < nikiforovCStar k\n",
+    "state": "preparing",
+    "target_digest": "37eb0f15f9af235d63e57e46be94ae66be82bfe16080d5833b3f1b6b2d169493"
+  },
+  "target_id": "proposition"
+}
