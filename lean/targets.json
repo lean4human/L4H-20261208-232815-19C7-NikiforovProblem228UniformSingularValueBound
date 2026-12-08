@@ -24,6 +24,30 @@
           "value": "肯定回答会使 $c_k^\\ast$ 与上界 $1/(2\\sqrt{k-1})$ 的差至多为 $O(k^{-3/2})$。定理 2.27 给出的上下界表达式相差 $k^{-1}$ 量级。"
         }
       },
+      "review": {
+        "boundary_cases": "At k = 3, indices 0, 1 and 2 are available for any admitted graph. More generally k − 1 < n even when n = k. Both n and k + C are positive under the hypotheses.",
+        "correspondence": {
+          "conclusion": "c_k^* strictly exceeds 1/(2√(k+C)) for every admitted k under a single C.",
+          "correspondence": "Relabel finite vertex sets by Fin n, convert one-based k to zero-based k − 1, and take the supremum of the normalized values.",
+          "definitions": "nikiforovGraphSingularValue gives λ_k^*(G) and nikiforovCStar gives c_k^*.",
+          "hypotheses": "C is positive real, k is an integer at least three, and each graph has order n ≥ k.",
+          "reviewer": "site-review-yAIrmy-fcQASSQ781zZD3y9R-W9ctI7rXQJqc46AMBY",
+          "scope": "The complete proposition queried in Problem 2.28 of the fixed arXiv version.",
+          "source_statement": "Vladimir Nikiforov, Extrema of graph eigenvalues, arXiv:1502.00359v1 (2 February 2015), §2.6, Problem 2.28, printed and PDF p. 11. Section 2, pp. 3–4, defines the spectrum and c_k^*."
+        },
+        "dependencies": "Mathlib SimpleGraph.adjMatrix is the real 0/1 adjacency matrix. Matrix.toEuclideanLin uses the standard Euclidean inner product and LinearMap.singularValues orders values by size with multiplicity from zero. The real supremum is sSup. Theorem 2.27 supplies the cited prior estimate.",
+        "domains": "Finite simple undirected loopless graphs, natural orders and indices, and real constants and singular values.",
+        "evidence": {
+          "audit_sha256": "850aef13ff9d8cd33049efc53f5b12809cbf53cfcd50320b18cecbd6a88eee0d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4a0424d1fac7aea7f579b42d9a0cbdf11d9257fdd7a93a74b6881ae5c5fd9fc7"
+        },
+        "nonvacuity": "The edgeless graph at n = k supplies a normalized value of zero. The paper's universal upper bound in Theorem 2.27 bounds the set above for k ≥ 3, so its real supremum has the intended meaning.",
+        "preparer": "site-publication-8716741ed35fb610bfc3a91a8178207fb4eb4470",
+        "reviewer": "site-review-yAIrmy-fcQASSQ781zZD3y9R-W9ctI7rXQJqc46AMBY",
+        "source_sha256": "f1584bf070e74fdfd8782cd4803b6969ca95e3f529623bef650c938d43a73ba4",
+        "target_digest": "37eb0f15f9af235d63e57e46be94ae66be82bfe16080d5833b3f1b6b2d169493"
+      },
       "source": {
         "authors": [
           "Vladimir Nikiforov"
@@ -34,7 +58,7 @@
         "revision": "8716741ed35fb610bfc3a91a8178207fb4eb4470",
         "sha256": "f1584bf070e74fdfd8782cd4803b6969ca95e3f529623bef650c938d43a73ba4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "37eb0f15f9af235d63e57e46be94ae66be82bfe16080d5833b3f1b6b2d169493"
     }
   }
