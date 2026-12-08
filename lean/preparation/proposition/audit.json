@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k = 3, indices 0, 1 and 2 are available for any admitted graph. More generally k − 1 < n even when n = k. Both n and k + C are positive under the hypotheses.",
+      "clause": "graph-singular-value",
+      "conclusion": "At Lean index k − 1 the real value is the paper's kth largest singular value, with multiplicities retained.",
+      "definitions": "A vertex bijection permutes both adjacency matrix indices and preserves singular values. The sequence starts at zero.",
+      "dependencies": "Mathlib SimpleGraph.adjMatrix is the real 0/1 adjacency matrix. Matrix.toEuclideanLin uses the standard Euclidean inner product and LinearMap.singularValues orders values by size with multiplicity from zero. The real supremum is sSup. Theorem 2.27 supplies the cited prior estimate.",
+      "hypotheses": "The relevant indices are 1 ≤ k ≤ n.",
+      "nonvacuity": "The edgeless graph at n = k supplies a normalized value of zero. The paper's universal upper bound in Theorem 2.27 bounds the set above for k ≥ 3, so its real supremum has the intended meaning.",
+      "quantifiers": "Every finite simple graph of each admissible order is represented on Fin n.",
+      "scope_and_credit": "Vladimir Nikiforov posed Problem 2.28 and proved the bounds in Theorem 2.27 in the cited arXiv v1. The lower estimate has shift 2√(k−1) inside the square root. The reviewed TrureTuring results concern the top-k Ky Fan sum and the rank-six sign-matrix class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 3, indices 0, 1 and 2 are available for any admitted graph. More generally k − 1 < n even when n = k. Both n and k + C are positive under the hypotheses.",
+      "clause": "normalized-supremum",
+      "conclusion": "The supremum is c_k^* as defined in §2.",
+      "definitions": "Normalize the singular value by the real cast of graph order and take the real supremum.",
+      "dependencies": "Mathlib SimpleGraph.adjMatrix is the real 0/1 adjacency matrix. Matrix.toEuclideanLin uses the standard Euclidean inner product and LinearMap.singularValues orders values by size with multiplicity from zero. The real supremum is sSup. Theorem 2.27 supplies the cited prior estimate.",
+      "hypotheses": "The target only uses k ≥ 3, so k ≤ n gives n > 0.",
+      "nonvacuity": "The edgeless graph at n = k supplies a normalized value of zero. The paper's universal upper bound in Theorem 2.27 bounds the set above for k ≥ 3, so its real supremum has the intended meaning.",
+      "quantifiers": "All natural orders n ≥ k and all simple graphs of each such order.",
+      "scope_and_credit": "Vladimir Nikiforov posed Problem 2.28 and proved the bounds in Theorem 2.27 in the cited arXiv v1. The lower estimate has shift 2√(k−1) inside the square root. The reviewed TrureTuring results concern the top-k Ky Fan sum and the rank-six sign-matrix class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 3, indices 0, 1 and 2 are available for any admitted graph. More generally k − 1 < n even when n = k. Both n and k + C are positive under the hypotheses.",
+      "clause": "uniform-positive-constant",
+      "conclusion": "The same C applies at every admitted k.",
+      "definitions": "Natural k ≥ 3 represents the entire stated integer range.",
+      "dependencies": "Mathlib SimpleGraph.adjMatrix is the real 0/1 adjacency matrix. Matrix.toEuclideanLin uses the standard Euclidean inner product and LinearMap.singularValues orders values by size with multiplicity from zero. The real supremum is sSup. Theorem 2.27 supplies the cited prior estimate.",
+      "hypotheses": "The lower endpoint k = 3 is included.",
+      "nonvacuity": "The edgeless graph at n = k supplies a normalized value of zero. The paper's universal upper bound in Theorem 2.27 bounds the set above for k ≥ 3, so its real supremum has the intended meaning.",
+      "quantifiers": "One positive real C is chosen before the universal quantifier over k.",
+      "scope_and_credit": "Vladimir Nikiforov posed Problem 2.28 and proved the bounds in Theorem 2.27 in the cited arXiv v1. The lower estimate has shift 2√(k−1) inside the square root. The reviewed TrureTuring results concern the top-k Ky Fan sum and the rank-six sign-matrix class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 3, indices 0, 1 and 2 are available for any admitted graph. More generally k − 1 < n even when n = k. Both n and k + C are positive under the hypotheses.",
+      "clause": "strict-lower-bound",
+      "conclusion": "The real inequality is strict and c_k^* is the larger side.",
+      "definitions": "The square root contains k + C. The factor 2 is outside the root, in the denominator.",
+      "dependencies": "Mathlib SimpleGraph.adjMatrix is the real 0/1 adjacency matrix. Matrix.toEuclideanLin uses the standard Euclidean inner product and LinearMap.singularValues orders values by size with multiplicity from zero. The real supremum is sSup. Theorem 2.27 supplies the cited prior estimate.",
+      "hypotheses": "The hypotheses imply the denominator is positive.",
+      "nonvacuity": "The edgeless graph at n = k supplies a normalized value of zero. The paper's universal upper bound in Theorem 2.27 bounds the set above for k ≥ 3, so its real supremum has the intended meaning.",
+      "quantifiers": "The bound is required for every k ≥ 3 with the same C.",
+      "scope_and_credit": "Vladimir Nikiforov posed Problem 2.28 and proved the bounds in Theorem 2.27 in the cited arXiv v1. The lower estimate has shift 2√(k−1) inside the square root. The reviewed TrureTuring results concern the top-k Ky Fan sum and the rank-six sign-matrix class.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4a0424d1fac7aea7f579b42d9a0cbdf11d9257fdd7a93a74b6881ae5c5fd9fc7",
+  "repository": "lean4human/L4H-20261208-232815-19C7-NikiforovProblem228UniformSingularValueBound",
+  "reviewer_operation": "site-review-yAIrmy-fcQASSQ781zZD3y9R-W9ctI7rXQJqc46AMBY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked pp. 3–4 and the displayed formula on PDF p. 11 of arXiv:1502.00359v1. The bilingual publication and frozen README preserve the graph domain, normalization, ordered singular values with multiplicity, and the full quantifier order and strict bound. The published Lean input and formal Target.lean are byte-identical and the latter compiles at the fixed Mathlib pin.",
+  "source_digest": "f1584bf070e74fdfd8782cd4803b6969ca95e3f529623bef650c938d43a73ba4",
+  "target_id": "proposition"
+}
